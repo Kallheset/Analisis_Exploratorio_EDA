@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  eda-app:
+    build: .
+    ports:
+      - "8888:8888"
+    volumes:
+      - ./data:/app/data
+      - ./notebooks:/app/notebooks
+      - ./src:/app/src
+      - ./outputs:/app/outputs
+    environment:
+      - JUPYTER_TOKEN=""
+    container_name: eda-final-container
